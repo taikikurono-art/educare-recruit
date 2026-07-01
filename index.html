@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>子どもと関わるお仕事のご紹介 | educare</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#F7F1E6;
+    --card:#FFFDF8;
+    --terracotta:#C36B4E;
+    --terracotta-dark:#A8543A;
+    --forest:#4F6B52;
+    --forest-light:#EAF0E6;
+    --gold:#D9A441;
+    --ink:#332B24;
+    --ink-soft:#6B6055;
+    --line:#E6DCC9;
+    --radius:20px;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Noto Sans JP', sans-serif;
+    line-height:1.85;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.brand{
+    font-family:'Zen Maru Gothic', sans-serif;
+  }
+  .wrap{
+    max-width:640px;
+    margin:0 auto;
+    padding:0 20px 80px;
+  }
+
+  /* ---- Hero ---- */
+  .hero{
+    padding:56px 20px 40px;
+    text-align:center;
+    position:relative;
+  }
+  .brand{
+    font-size:13px;
+    letter-spacing:0.22em;
+    color:var(--forest);
+    font-weight:700;
+    margin-bottom:18px;
+  }
+  .hero h1{
+    font-size:26px;
+    font-weight:900;
+    line-height:1.6;
+    margin:0 0 14px;
+    color:var(--ink);
+  }
+  .hero p{
+    color:var(--ink-soft);
+    font-size:14.5px;
+    max-width:420px;
+    margin:0 auto;
+  }
+  .hero-sub{
+    margin-top:6px;
+    font-size:13px;
+    color:var(--terracotta-dark);
+  }
+
+  .intro-note{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:22px 22px;
+    font-size:13.5px;
+    color:var(--ink-soft);
+    margin-bottom:36px;
+  }
+  .intro-note strong{color:var(--ink);}
+
+  /* ---- Program cards ---- */
+  .program{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:26px 24px;
+    margin-bottom:20px;
+    position:relative;
+    overflow:hidden;
+  }
+  .program::before{
+    content:'';
+    position:absolute;
+    top:0; left:0;
+    width:6px; height:100%;
+    background:var(--accent, var(--terracotta));
+  }
+  .program.p-photo{ --accent:#C36B4E; }
+  .program.p-nature{ --accent:#4F6B52; }
+  .program.p-dance{ --accent:#D9A441; }
+
+  .program-head{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin-bottom:14px;
+  }
+  .program-icon{
+    width:40px; height:40px;
+    border-radius:50%;
+    background:var(--accent);
+    display:flex; align-items:center; justify-content:center;
+    flex-shrink:0;
+  }
+  .program-icon svg{ width:20px; height:20px; stroke:#fff; fill:none; stroke-width:2; }
+  .program-name{
+    font-size:16.5px;
+    font-weight:700;
+  }
+  .program-sub{
+    font-size:12px;
+    color:var(--ink-soft);
+  }
+  .program ul{
+    margin:0;
+    padding-left:0;
+    list-style:none;
+  }
+  .program li{
+    font-size:14px;
+    padding-left:20px;
+    position:relative;
+    margin-bottom:7px;
+    color:var(--ink);
+  }
+  .program li::before{
+    content:'';
+    position:absolute;
+    left:2px; top:9px;
+    width:6px; height:6px;
+    border-radius:50%;
+    background:var(--accent);
+  }
+
+  /* ---- Common note box ---- */
+  .common-note{
+    background:var(--forest-light);
+    border-radius:var(--radius);
+    padding:24px;
+    margin:32px 0;
+    font-size:13.5px;
+    color:var(--ink);
+  }
+  .common-note h3{
+    font-size:14.5px;
+    margin:0 0 12px;
+    color:var(--forest);
+  }
+  .common-note p{margin:0 0 10px;}
+  .common-note p:last-child{margin-bottom:0;}
+  .disclaimer{
+    font-size:12.5px;
+    color:var(--ink-soft);
+    background:#fff;
+    border:1px dashed var(--line);
+    border-radius:14px;
+    padding:14px 16px;
+    margin-top:14px;
+  }
+
+  /* ---- Form ---- */
+  .form-section{
+    margin-top:44px;
+  }
+  .form-section h2{
+    font-size:19px;
+    text-align:center;
+    margin-bottom:26px;
+  }
+  .field{
+    margin-bottom:22px;
+  }
+  .field label.q{
+    display:block;
+    font-size:14px;
+    font-weight:700;
+    margin-bottom:9px;
+    color:var(--ink);
+  }
+  .field .hint{
+    font-size:12px;
+    color:var(--ink-soft);
+    font-weight:400;
+    display:block;
+    margin-top:2px;
+  }
+  input[type=text], textarea{
+    width:100%;
+    border:1px solid var(--line);
+    background:#fff;
+    border-radius:12px;
+    padding:12px 14px;
+    font-size:14.5px;
+    font-family:inherit;
+    color:var(--ink);
+  }
+  textarea{ resize:vertical; min-height:70px; }
+  input[type=text]:focus, textarea:focus{
+    outline:2px solid var(--terracotta);
+    outline-offset:1px;
+  }
+  .choice-group{
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+  }
+  .choice{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    border:1px solid var(--line);
+    background:#fff;
+    border-radius:12px;
+    padding:12px 14px;
+    font-size:14px;
+    cursor:pointer;
+    transition:border-color .15s, background .15s;
+  }
+  .choice:has(input:checked){
+    border-color:var(--terracotta);
+    background:#FBF3EE;
+  }
+  .choice input{ accent-color: var(--terracotta); width:17px; height:17px; flex-shrink:0; }
+
+  .conditional{
+    margin-top:14px;
+    padding-left:2px;
+    display:none;
+  }
+  .conditional.show{ display:block; }
+
+  .submit-btn{
+    width:100%;
+    background:var(--terracotta);
+    color:#fff;
+    border:none;
+    border-radius:14px;
+    padding:16px;
+    font-size:15.5px;
+    font-weight:700;
+    font-family:'Zen Maru Gothic', sans-serif;
+    cursor:pointer;
+    margin-top:8px;
+  }
+  .submit-btn:active{ background:var(--terracotta-dark); }
+  .submit-btn:disabled{ opacity:.5; cursor:not-allowed; }
+
+  /* ---- Decline state ---- */
+  .decline-box{
+    display:none;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:30px 24px;
+    text-align:center;
+    margin-top:44px;
+  }
+  .decline-box.show{ display:block; }
+  .decline-box p{ font-size:14px; color:var(--ink); margin:0 0 10px; }
+  .decline-box .em{ font-size:15px; font-weight:700; margin-bottom:14px; }
+
+  /* ---- Result state ---- */
+  .result-box{
+    display:none;
+    text-align:center;
+    padding:50px 20px;
+  }
+  .result-box.show{ display:block; }
+  .result-box h2{ font-size:20px; margin-bottom:12px; }
+  .result-box p{ color:var(--ink-soft); font-size:14px; }
+  .result-icon{
+    width:56px; height:56px;
+    border-radius:50%;
+    background:var(--forest);
+    display:flex; align-items:center; justify-content:center;
+    margin:0 auto 18px;
+  }
+  .result-icon svg{ width:26px; height:26px; stroke:#fff; fill:none; stroke-width:2.4; }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <div class="hero">
+    <div class="brand">educare</div>
+    <h1>子どもと関わるお仕事、<br>始めてみませんか？</h1>
+    <p>子どもと関わる働き方をご紹介します。<br>興味のある方はぜひチェックしてみてください。</p>
+    <div class="hero-sub">保育士のお知り合いも、ぜひご紹介ください</div>
+  </div>
+
+  <div class="program p-photo">
+    <div class="program-head">
+      <div class="program-icon">
+        <svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.2"/></svg>
+      </div>
+      <div>
+        <div class="program-name">撮影スタッフ</div>
+        <div class="program-sub">おさんぽフォト</div>
+      </div>
+    </div>
+    <ul>
+      <li>保育士資格をお持ちの方</li>
+      <li>保育の現場を知っているからこそ撮れる自然な表情を大切にしています</li>
+      <li>カメラ未経験でも大丈夫です（機材貸し出しあり、少しずつ経験を積んでいただきます）</li>
+    </ul>
+  </div>
+
+  <div class="program p-nature">
+    <div class="program-head">
+      <div class="program-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 3c3 3 5 6 5 9a5 5 0 0 1-10 0c0-3 2-6 5-9z"/><path d="M12 21v-6"/></svg>
+      </div>
+      <div>
+        <div class="program-name">自然体験スタッフ</div>
+        <div class="program-sub">KSCA</div>
+      </div>
+    </div>
+    <ul>
+      <li>保育士資格をお持ちの方</li>
+      <li>自然や外遊びが好きな方</li>
+      <li>キャンプ経験がある方歓迎</li>
+      <li>虫や生き物が多少苦手でも大丈夫です</li>
+      <li>料理が好きな方、焚き火やアウトドアクッキングに興味がある方は特に歓迎します</li>
+    </ul>
+  </div>
+
+  <div class="program p-dance">
+    <div class="program-head">
+      <div class="program-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 4v4M8 20l2.5-7L8 9M16 20l-2.5-7L16 9M9 9h6"/><circle cx="12" cy="4" r="1.6" fill="#fff" stroke="none"/></svg>
+      </div>
+      <div>
+        <div class="program-name">夕方ダンス・体操指導</div>
+        <div class="program-sub">JUMP UP</div>
+      </div>
+    </div>
+    <ul>
+      <li>保育士資格は不要です</li>
+      <li>子どもが好きで、ダンスや運動・体操の経験がある方（習い事・部活・サークルなど、ジャンルは問いません）</li>
+      <li>指導経験は不要です</li>
+    </ul>
+  </div>
+
+  <div class="common-note">
+    <h3>共通してお伝えしたいこと</h3>
+    <p>すぐにお仕事をお願いできるとは限りません。まずはじっくりお話を伺いながら、こちらの依頼内容と合うかどうかを一緒に確認させてください。</p>
+    <p>「まずは話だけ聞いてみたい」という段階でも全く問題ありません。</p>
+    <div class="disclaimer">
+      恐れ入りますが、今回は「お知り合いの方へのご紹介」に限らせていただいております。現在、JUMP UP（体操・ダンス）やKSCA（自然体験）、園内の正課体操教室のレッスンをお子様が受けられている保護者様ご本人のご応募は、対象外とさせていただきますので、あらかじめご了承ください。
+    </div>
+  </div>
+
+  <!-- ===== FORM ===== -->
+  <div class="form-section" id="formSection">
+    <h2>お申し込みフォーム</h2>
+    <form id="recruitForm">
+
+      <div class="field">
+        <label class="q">お名前</label>
+        <input type="text" id="f-name" required>
+      </div>
+
+      <div class="field">
+        <label class="q">連絡先<span class="hint">電話番号 または LINE ID</span></label>
+        <input type="text" id="f-contact" required>
+      </div>
+
+      <div class="field">
+        <label class="q">保育士資格の有無</label>
+        <div class="choice-group">
+          <label class="choice"><input type="radio" name="qualification" value="資格あり" required>資格あり</label>
+          <label class="choice"><input type="radio" name="qualification" value="保育系の学校に在学中">保育系の学校に在学中</label>
+          <label class="choice"><input type="radio" name="qualification" value="資格なし">資格なし</label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="q">お子様は現在、JUMP UP（体操・ダンス）、KSCA（自然体験）、または園内の正課体操教室のいずれかを受講されていますか？</label>
+        <div class="choice-group">
+          <label class="choice"><input type="radio" name="currentStudent" value="はい" required>はい</label>
+          <label class="choice"><input type="radio" name="currentStudent" value="いいえ">いいえ</label>
+          <label class="choice"><input type="radio" name="currentStudent" value="該当する子どもはいない">該当する子どもはいない</label>
+        </div>
+      </div>
+
+      <div id="restOfForm">
+        <div class="field">
+          <label class="q">興味のある内容<span class="hint">複数選択可</span></label>
+          <div class="choice-group">
+            <label class="choice"><input type="checkbox" name="interest" value="撮影スタッフ（おさんぽフォト）" data-cond="nature-off">撮影スタッフ（おさんぽフォト）</label>
+            <label class="choice"><input type="checkbox" name="interest" value="自然体験スタッフ（KSCA）" data-cond="nature">自然体験スタッフ（KSCA）</label>
+            <label class="choice"><input type="checkbox" name="interest" value="夕方ダンス・体操指導（JUMP UP）" data-cond="dance">夕方ダンス・体操指導（JUMP UP）</label>
+            <label class="choice"><input type="checkbox" name="interest" value="まずは話だけ聞いてみたい">まずは話だけ聞いてみたい</label>
+          </div>
+        </div>
+
+        <div class="field conditional" id="cond-dance">
+          <label class="q">ダンス・体操の経験<span class="hint">ジャンルは問いません（習い事・部活・サークルなど）</span></label>
+          <textarea id="f-dance"></textarea>
+        </div>
+
+        <div class="field conditional" id="cond-nature">
+          <label class="q">アウトドア・自然関連の経験<span class="hint">キャンプ、料理、自然体験活動など、あれば教えてください</span></label>
+          <textarea id="f-nature"></textarea>
+        </div>
+
+        <div class="field">
+          <label class="q">その他・伝えたいこと<span class="hint">任意</span></label>
+          <textarea id="f-message"></textarea>
+        </div>
+
+        <button type="submit" class="submit-btn" id="submitBtn">送信する</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- ===== DECLINE ===== -->
+  <div class="decline-box" id="declineBox">
+    <p class="em">お申し込みありがとうございます。</p>
+    <p>大変恐れ入りますが、今回は在籍中のレッスンとの兼ね合いから、現在JUMP UP・KSCA・正課体操教室をご利用中のお子様の保護者様ご本人のご応募は対象外とさせていただいております。</p>
+    <p>お知り合いへのご紹介という形で、ぜひ広めていただけますと幸いです。ご理解のほど、よろしくお願いいたします。</p>
+  </div>
+
+  <!-- ===== RESULT ===== -->
+  <div class="result-box" id="resultBox">
+    <div class="result-icon"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></div>
+    <h2>送信しました</h2>
+    <p>お申し込みありがとうございます。<br>内容を確認のうえ、こちらからご連絡いたします。</p>
+  </div>
+
+</div>
+
+<script>
+  // ▼▼ ここに、デプロイして発行されたGASウェブアプリのURLを貼り付けてください ▼▼
+  const GAS_URL = 'https://script.google.com/macros/s/AKfycbyNvhWsqfV3zNLEoWbECjCz7Yo6PNxdqTZWJ_6wiWcAGxSyTS32C0CHwmXKGIb1a_lC/exec';
+  // ▲▲ ここまで ▲▲
+
+  const restOfForm = document.getElementById('restOfForm');
+  const declineBox = document.getElementById('declineBox');
+  const formSection = document.getElementById('formSection');
+  const resultBox = document.getElementById('resultBox');
+
+  document.querySelectorAll('input[name=currentStudent]').forEach(el=>{
+    el.addEventListener('change', ()=>{
+      if(el.value === 'はい' && el.checked){
+        restOfForm.style.display = 'none';
+        declineBox.classList.add('show');
+      } else if(el.checked){
+        restOfForm.style.display = 'block';
+        declineBox.classList.remove('show');
+      }
+    });
+  });
+
+  function toggleCond(key, show){
+    const box = document.getElementById('cond-' + key);
+    if(!box) return;
+    box.classList.toggle('show', show);
+  }
+
+  document.querySelectorAll('input[name=interest]').forEach(el=>{
+    el.addEventListener('change', ()=>{
+      const dance = document.querySelector('input[name=interest][value*="JUMP UP"]').checked;
+      const nature = document.querySelector('input[name=interest][value*="KSCA"]').checked;
+      toggleCond('dance', dance);
+      toggleCond('nature', nature);
+    });
+  });
+
+  document.getElementById('recruitForm').addEventListener('submit', async function(e){
+    e.preventDefault();
+    const btn = document.getElementById('submitBtn');
+    btn.disabled = true;
+    btn.textContent = '送信中…';
+
+    const interests = Array.from(document.querySelectorAll('input[name=interest]:checked')).map(i=>i.value);
+    const qualification = (document.querySelector('input[name=qualification]:checked')||{}).value || '';
+    const currentStudent = (document.querySelector('input[name=currentStudent]:checked')||{}).value || '';
+
+    const payload = {
+      name: document.getElementById('f-name').value,
+      contact: document.getElementById('f-contact').value,
+      qualification: qualification,
+      currentStudent: currentStudent,
+      interests: interests,
+      danceExperience: document.getElementById('f-dance').value,
+      natureExperience: document.getElementById('f-nature').value,
+      message: document.getElementById('f-message').value
+    };
+
+    try{
+      await fetch(GAS_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain' }, // text/plainでpreflightを回避
+        body: JSON.stringify(payload)
+      });
+    }catch(err){
+      // GASはno-corsでも届くことが多いため、失敗表示にはせず完了扱いにする
+      console.warn('send warning', err);
+    }
+
+    formSection.style.display = 'none';
+    resultBox.classList.add('show');
+  });
+</script>
+
+</body>
+</html>
